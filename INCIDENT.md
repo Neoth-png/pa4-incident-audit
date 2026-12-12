@@ -52,7 +52,7 @@ Cause: Pytest was installed inside .venv, but the Test stage did not reference i
 
 Fix: In Jenkinsfile, I replaced pytest -q with .venv/bin/pytest -q.
 
-Prevent: Explicitly reference virtual environment executables when running commands across pipeline stages.
+Prevent: Make surev to reference virtual environment executables when running commands across pipeline stages.
 
 
 ## Fault 6: Missing server.py in Docker image
@@ -64,3 +64,14 @@ Cause: The copy instruction for server.py was missing from the Dockerfile.
 Fix: In Dockerfile, I added copy server.py ./ to include the server application in the image.
 
 Prevent: Test container startup after building the Docker image to make sure all required application files are present.
+
+
+## Fault 7: Incorrect Docker Compose port mapping
+
+Symptom: pretty much bad syntax, the ports field in compose.yaml was defined as a single string instead of a list.
+
+Cause: Docker Compose requires port mappings to be defined as a list of entries.
+
+Fix: In compose.yaml, I changed the ports field into a YAML list while keeping the original port numbers.
+
+Prevent: Run docker compose config to validate the configuration before deployment.
