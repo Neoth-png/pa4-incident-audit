@@ -75,3 +75,14 @@ Cause: Docker Compose requires port mappings to be defined as a list of entries.
 Fix: In compose.yaml, I changed the ports field into a YAML list while keeping the original port numbers.
 
 Prevent: Run docker compose config to validate the configuration before deployment.
+
+
+## Fault 8: Incorrect Ansible inventory group
+
+Symptom: The playbook targeted webservers, but no group with that name existed in the inventory.
+
+Cause: The host group specified in the playbook did not match the inventory group named web.
+
+Fix: In ansible/site.yml, I changed hosts from webservers to web.
+
+Prevent: Use ansible-playbook --list-hosts to verify that the intended hosts are targeted.
