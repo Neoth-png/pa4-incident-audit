@@ -53,3 +53,14 @@ Cause: Pytest was installed inside .venv, but the Test stage did not reference i
 Fix: In Jenkinsfile, I replaced pytest -q with .venv/bin/pytest -q.
 
 Prevent: Explicitly reference virtual environment executables when running commands across pipeline stages.
+
+
+## Fault 6: Missing server.py in Docker image
+
+Symptom: The Dockerfile attempts to execute server.py, but the file is not copied into the image.
+
+Cause: The copy instruction for server.py was missing from the Dockerfile.
+
+Fix: In Dockerfile, I added copy server.py ./ to include the server application in the image.
+
+Prevent: Test container startup after building the Docker image to make sure all required application files are present.
