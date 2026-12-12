@@ -21,3 +21,14 @@ Cause: the function ,ultiplied the seed by 100, it should have been 10.
 Fix: in linkedwatch.py, i changed the seed multiplier from 100 to 10.
 
 prevent: test to verfy port #.
+
+
+## Fault 3: Incorrect average latency calculation
+
+Symptom: The sample log returned an average latency of 5.0 ms instead of 10.0 ms. The shipped log also returned 10.2 ms instead of 13.1 ms.
+
+Cause: The function divided the combined latency of active devices by the total number of devices, including inactive ones.
+
+Fix: In linkwatch.py, I replaced len(records) with len(up) so that only active devices are included in the average calculation.
+
+Prevent: Use unit tests containing a mixture of active and inactive devices to verify average latency calculations.
