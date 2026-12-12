@@ -42,3 +42,14 @@ Cause: The branch specified in the workflow did not match the repository's main 
 Fix: In .github/workflows/ci.yml, I changed the push trigger branch from master to main.
 
 Prevent: Verify that CI workflow triggers match the repository's default branch.
+
+
+## Fault 5: Incorrect Jenkins virtual environment usage
+
+Symptom: The Jenkins Test stage attempted to run pytest outside the virtual environment created during the Install stage.
+
+Cause: Pytest was installed inside .venv, but the Test stage did not reference its executable.
+
+Fix: In Jenkinsfile, I replaced pytest -q with .venv/bin/pytest -q.
+
+Prevent: Explicitly reference virtual environment executables when running commands across pipeline stages.
