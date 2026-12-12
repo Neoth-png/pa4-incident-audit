@@ -11,3 +11,13 @@ Cause: The function returned a decimal ratio instead of a percentage.
 Fix: In linkwatch.py, I multiplied the division result by 100 before rounding.
 
 Prevent: Run automated unit tests to verify percentage calculations before merging code.
+
+## Fault 2: Incorrect management port calculation
+
+Symptom: the managment port for device 3 returned the wrong number instead of 9183.
+
+Cause: the function ,ultiplied the seed by 100, it should have been 10.
+
+Fix: in linkedwatch.py, i changed the seed multiplier from 100 to 10.
+
+prevent: test to verfy port #.
