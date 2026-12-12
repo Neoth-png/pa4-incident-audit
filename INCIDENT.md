@@ -32,3 +32,13 @@ Cause: The function divided the combined latency of active devices by the total 
 Fix: In linkwatch.py, I replaced len(records) with len(up) so that only active devices are included in the average calculation.
 
 Prevent: Use unit tests containing a mixture of active and inactive devices to verify average latency calculations.
+
+## Fault 4: Incorrect GitHub Actions branch
+
+Symptom: The CI workflow was configured to trigger on pushes to master instead of main.
+
+Cause: The branch specified in the workflow did not match the repository's main branch.
+
+Fix: In .github/workflows/ci.yml, I changed the push trigger branch from master to main.
+
+Prevent: Verify that CI workflow triggers match the repository's default branch.
